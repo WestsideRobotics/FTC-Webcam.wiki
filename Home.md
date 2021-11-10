@@ -4,7 +4,7 @@
 
 This basic tutorial describes 7 webcam controls available in the FTC SDK.  It includes an example, using 2 of these controls to potentially improve TensorFlow recognition in Freight Frenzy.
 
-Hats off to @ratkinson and @Windwoes who developed these FTC webcam controls.
+Hats off to [rgatkinson](https://github.com/rgatkinson) and [Windwoes](https://github.com/Windwoes) who developed these FTC webcam controls.
 
 ## Software Overview
 
@@ -15,27 +15,29 @@ The FTC SDK contains a superinterface called CameraControl, which contains 4 int
 - PtzControl
 
 Similar to Java classes, Java interfaces provide methods and variables.  A webcam can be controlled using methods of these 4 interfaces.
-PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  ExposureControl also contains a feature called autoexposure priority, or AE Priority.  Together there are **7 webcam controls** discussed in this tutorial.
 
-The official documentation is found in the [FTC Javadocs](https://javadoc.io/doc/org.firstinspires.ftc).  Click the link for **RobotCore**, then click the CameraControl link in the left column.
+PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  ExposureControl also contains a feature called auto-exposure priority, or AE Priority.  Together there are **7 webcam controls** discussed in this tutorial.
+
+The official documentation is found in the [FTC Javadocs](https://javadoc.io/doc/org.firstinspires.ftc).  Click the link for **RobotCore**, then click the **CameraControl** link in the left column.
 
 image
 020-RobotCore.png
 
-This will give links to the 4 interfaces listed above.
+That page provides links to the 4 interfaces listed above.
 
-The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
+The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
 ## Exposure Control
 
 Exposure is the amount of light that reaches the webcam sensor.  It is an important part of how bright or dark your image appears.
-The FTC interface ExposureControl uses a single value to control the exposure.  It's called duration, in units of time that you specify, typically `TimeUnit.MILLISECONDS`.
+
+The FTC interface ExposureControl uses a single value to control exposure.  It's called duration, in units of time that you specify, typically `TimeUnit.MILLISECONDS`.
 - setExposure() has two parameters: duration and time unit
 - getExposure() has one parameter: time unit
 
-The webcam may support minimum and maximum allowed values of exposure.  These can be discovered with:
+The webcam may support minimum and maximum allowed values of exposure.  These can be retrieved with:
 - getMinExposure(TimeUnit.MILLISECONDS)
 - getMaxExposure(TimeUnit.MILLISECONDS)
 
@@ -47,7 +49,7 @@ There are no `set()` methods for min and max exposure; these are hard-coded in t
 
 A webcam may operate in one of various exposure modes.  
 
-In practice, most common FTC webcams seem to offer only AperturePriority and Manual modes.  To directly control the exposure, set the webcam to Manual mode.
+Many common FTC webcams offer only some of these modes.  To directly control the exposure, set the webcam to Manual mode.
 
 The SDK supports these values of ExposureControl.Mode:
 - AperturePriority 
@@ -61,7 +63,7 @@ Mode is managed with these ExposureControl methods:
 - setMode(ExposureControl.Mode._mode_)
 - getMode()
 
-Full details, and a few remaining methods, are described in the [ExposureControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/ExposureControl.html).
+Full details, and a few other methods, are described in the [ExposureControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/ExposureControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
@@ -69,13 +71,13 @@ Full details, and a few remaining methods, are described in the [ExposureControl
 
 Gain is a digital camera setting that controls the amplification of the signal from the webcam sensor.  This amplifies the whole signal, including any associated background noise.
 
-In general, gain should be used only after optimizing the exposure setting, and then only after exposure duration is set to its maximum for a given frame rate.  This tutorial does not address frame rate.
+In general, gain should be used only after optimizing the exposure setting, and then only after exposure duration is set to its maximum for a given frame rate.  This basic tutorial does not address frame rate.
 
-The FTC interface GainControl uses a single value to control the gain.  It's used for amplification, and thus has no units -- it's just a number of type integer.  Its methods are:
+The FTC interface GainControl uses a single value to control gain.  It's used for amplification, and thus has no units -- it's just a number of type integer.  Its methods are:
 - setGain(int gain)
 - getGain()
 
-As with exposure, the webcam may support minimum and maximum allowed values of gain.  These can be discovered with:
+As with exposure, the webcam may support minimum and maximum allowed values of gain.  These can be retrieved with:
 - getMinGain()
 - getMaxGain()
 
@@ -141,7 +143,7 @@ Continuing with other interfaces, the FTC SDK provides methods for webcam focus 
 -  getFocusLength()
 
 Distance units are not specified here.  They may be millimeters, or they may be undimensioned values within an allowed range.
-The webcam may support minimum and maximum allowed values of focus length.  These can be discovered with:
+The webcam may support minimum and maximum allowed values of focus length.  These can be retrieved with:
 - getMinFocusLength()
 - getMaxFocusLength()
 
@@ -195,7 +197,7 @@ int currentPanValue = newHolder.pan;		// access the pan value
 int currentTiltValue = newHolder.tilt;		// access the tilt value
 ```
 
-The webcam may support minimum and maximum allowed pan/tilt paired values.  These can be discovered as follows:
+The webcam may support minimum and maximum allowed pan/tilt paired values.  These can be retrieved as follows:
 - `minPanTiltHolder = getMinPanTilt();`
 - `maxPanTiltHolder = getMaxPanTilt();`
 
@@ -307,8 +309,7 @@ For PTZ get() methods, some webcams simply **return zero** for unsupported value
 
 - many non-UVC webcams work well in FTC, despite lacking UVC certification
 - some non-UVC webcams can be listed in Configure Robot, but crash the RC app at runtime
-- webcams may retain an assigned Exposure Mode or Focus Mode, even if unplugged
-	- always verify the current mode
+- webcams may retain an assigned Exposure Mode or Focus Mode, even if unplugged - always verify the current mode
 - an exposure value in one mode may appear quite different in another mode
 - some webcams accept (`set()`) and confirm (`get()`) a non-supported mode
 - Logitech C270 preview becomes lighter up to exposure 655, then rolls over to dark at 656.  This webcam's Min is 0, Max is 1000.
