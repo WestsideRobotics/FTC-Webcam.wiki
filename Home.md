@@ -1,4 +1,4 @@
-# Webcam Controls in the FTC SDK
+# FTC Webcam Controls
 
 ## Introduction 
 
