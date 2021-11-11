@@ -27,7 +27,7 @@ That page provides links to the 4 interfaces listed above.
 
 The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Exposure Control
 
@@ -43,7 +43,7 @@ The webcam may support minimum and maximum allowed values of exposure.  These ca
 
 There are no `set()` methods for min and max exposure; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Exposure Control Mode
 
@@ -65,7 +65,7 @@ Mode is managed with these ExposureControl methods:
 
 Full details, and a few other methods, are described in the [ExposureControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/ExposureControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Gain Control
 
@@ -85,7 +85,7 @@ There are no `set()` methods for min and max gain; these are hard-coded in the w
 
 Full details are described in the [GainControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/GainControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Example 1: Exposure's effect on TFOD recognition
 
@@ -118,7 +118,7 @@ So, there does seem to be a range of exposure values that gives better results. 
 
 This data is the result of a very particular combination of: webcam model (Logitech C270), distance (12 inches), lookdown angle (30 degrees), TFOD model (FTC SDK 7.0 default), ambient lighting, background, etc.  **Your results will vary, perhaps significantly.**
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Example 2: Gain's effect on TFOD recognition
 
@@ -140,7 +140,7 @@ Higher gain does improve recognition, then performance declines.  Then at higher
 
 These two charts suggest that TFOD results are affected by, and can perhaps be optimized by, setting specific values for exposure and gain.  A team should compare this with the default or automatic performance of their robot and webcam, in the full range of expected match conditions.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Example 3: An odd preview
 
@@ -164,7 +164,7 @@ The webcam may support minimum and maximum allowed values of focus length.  Thes
 
 There are no `set()` methods for min and max focus length; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Focus Control Mode
 
@@ -184,7 +184,7 @@ Mode is managed with these FocusControl methods:
 
 Full details are described in the [FocusControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/FocusControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## PtzControl (Virtual Pan, Tilt, Zoom)
 
@@ -220,7 +220,7 @@ There are no `set()` methods for min and max pan/tilt values; these are hard-cod
 
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ### Zoom
 
@@ -232,7 +232,7 @@ Virtual zoom is described with a single dimensionless value of type integer.  Si
 
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## AE Priority
 
@@ -255,13 +255,13 @@ The Exposure=0 recognition here was made before reducing exposure and gain.  Whe
 
 Again, this effect is triggered only in very low lighting, not expected in FTC.  If the building loses all power, Duck recognition becomes... less essential.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Evaluating Your Webcam
 
 The firmware of a specific webcam may or may not support certain features described here.  The FTC SDK provides some methods to query the webcam and/or return values that indicate whether a valid response was available.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ### Exposure
 
@@ -283,14 +283,14 @@ The methods that set the exposure and mode can also return a Boolean, presumably
 Likewise the AE Priority feature can return a Boolean.  For example:
 - `wasAEPrioritySet =  setAePriority(true);`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ### Gain
 
 The method that sets the gain can also return a Boolean indicating whether the operation was successful or not.  As an optional example: 
 - `wasGainSet =  setGain(25);`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ### Focus
 
@@ -307,7 +307,7 @@ The methods that set the focus length and mode can also return a Boolean, presum
 - `wasFocusSet =  setFocusLength(25);`
 - `wasFocusModeSet = setMode(FocusControl.Mode.Fixed)`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ### Virtual Pan, Tilt, Zoom (PTZ)
 
@@ -317,7 +317,7 @@ The methods that set the pan/tilt pair and zoom value can also return a Boolean,
 
 For PTZ get() methods, some webcams simply **return zero** for unsupported values.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Some Caveats
 
@@ -336,7 +336,7 @@ For PTZ get() methods, some webcams simply **return zero** for unsupported value
 
 Lastly, some features here may be implemented or enhanced with the help of an external library such as [OpenCV](https://opencv.org/) or [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV).  That potential is not covered in this basic tutorial.  A separate tutorial covers the general use of [External Libraries](https://github.com/WestsideRobotics/FTC-Libraries/wiki) in FTC Blocks and OnBot Java.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Sample OpModes
 
@@ -350,7 +350,7 @@ Adjust virtual pan, tilt and zoom, if supported:
 
 Test OpMode for Examples 1, 2, 3:
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Summary
 
@@ -358,7 +358,7 @@ Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.
 
 You are encouraged to submit other webcam reports and examples that worked for you.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 =============
 
