@@ -208,18 +208,23 @@ The webcam accepts pan and tilt as a pair of (x, y) values.  Thus the FTC SDK pa
 
 Here's an example to illustrate using the basic methods:
 ```
-PtzControl.PanTiltHolder myHolder = new PtzControl.PanTiltHolder();   	// instantiate input holder object
 myHolder.pan = 5;			       // assign the pan field
 myHolder.tilt = 10;			       // assign the tilt field
-setPanTilt(myHolder);			       // command the webcam with (x, y) pair
+myPtzControl.setPanTilt(myHolder);	       // command the webcam with (x, y) pair
 ```
 
 To retrieve values from the webcam:
 ```
-PtzControl.PanTiltHolder newHolder;		// declare output holder object
-newHolder = getPanTilt();			// retrieve (x, y) pair from webcam
+newHolder = myPtzControl.getPanTilt();		// retrieve (x, y) pair from webcam
 int currentPanValue = newHolder.pan;		// access the pan value
 int currentTiltValue = newHolder.tilt;		// access the tilt value
+```
+
+The above examples assume these objects already exist:
+```
+PtzControl myPtzControl = vuforia.getCamera().getControl(PtzControl.class); // create PTZ webcam control object
+PtzControl.PanTiltHolder myHolder = new PtzControl.PanTiltHolder();   	    // instantiate input holder object
+PtzControl.PanTiltHolder newHolder;		                            // declare output holder object
 ```
 
 The webcam may support minimum and maximum allowed pan/tilt paired values.  These can be retrieved as follows:
