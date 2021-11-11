@@ -340,15 +340,17 @@ Lastly, some features here may be implemented or enhanced with the help of an ex
 
 ## Sample OpModes
 
-The intent of this tutorial is to describe the available FTC webcam controls, allowing programmers to **develop their own solutions** guided by the FTC API (Javadoc).  The following sample OpModes are linked here for reference only.  These rudimentary OpModes may not apply to your webcam and may not meet your needs in general.
+The intent of this tutorial is to describe the available FTC webcam controls, allowing programmers to **develop their own solutions** guided by the FTC API (Javadoc).
 
-Adjust exposure, gain and AE Priority:
+The following sample OpModes are linked here for reference only.  These rudimentary OpModes may not apply to your webcam and may not meet your needs in general.
 
-Adjust focus, if supported:
+- Adjust exposure, gain and AE Priority: [W_WebcamControls_Exp_Gain_v06.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_Exp_Gain_v06.java)
 
-Adjust virtual pan, tilt and zoom, if supported:
+- Adjust exposure and gain with TFOD (test OpMode for Examples 1, 2, 3): [W_TFOD_WebcamExpGain_v04.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_TFOD_WebcamExpGain_v04.java)
 
-Test OpMode for Examples 1, 2, 3:
+- Adjust focus, if supported: [W_WebcamControls_Focus_v03.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_Focus_v03.java)
+
+- Adjust virtual pan, tilt and zoom, if supported: [W_WebcamControls_PTZ_v02.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_PTZ_v02.java)
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
