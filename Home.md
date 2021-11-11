@@ -149,7 +149,7 @@ These two charts suggest that TFOD results are affected by, and can perhaps be o
 
 How can this be?  Answer: this image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.  TensorFlow (and Vuforia) are very good at **tracking** a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Focus Control
 
