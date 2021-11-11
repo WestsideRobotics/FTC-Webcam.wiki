@@ -39,7 +39,9 @@ The methods described here can be used in Android Studio or OnBot Java.  They ca
 Exposure is the amount of light that reaches the webcam sensor.  It is an important part of how bright or dark your image appears.
 
 The FTC interface ExposureControl uses a single value to control exposure.  It's called duration, in units of time that you specify, typically `TimeUnit.MILLISECONDS`.
+
 For example, at a frame rate of 60 frames per second (fps), exposure duration is 1/60 of a second, or 1/60 x 1000 = 16 milliseconds.  This basic tutorial does not address frame rate.
+
 Here are the methods to manage exposure:
 - setExposure() has two parameters: duration and time unit
 - getExposure() has one parameter: time unit
@@ -153,7 +155,9 @@ These two charts suggest that TFOD results are affected by, and can perhaps be o
 <p align="center">[[/images/400-Duck-in-Dark.png|Duck in Dark]]
 <br><i><b>Did TFOD make this recognition?</b></i><p>
 
-How can this be?  Answer: this image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.  TensorFlow (and Vuforia) are very good at **tracking** a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
+How can this be?  Answer: this image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.
+
+TensorFlow (and Vuforia) are very good at **tracking** a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
