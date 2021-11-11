@@ -198,18 +198,17 @@ Full details are described in the [FocusControl Javadoc](https://javadoc.io/stat
 
 ## PtzControl (Virtual Pan, Tilt, Zoom)
 
-The FTC SDK provides methods for virtual pan (horizontal motion), tilt (vertical motion), and  zoom (enlargement and reduction of image size).  This is **virtual** PTZ since the actions are digitally simulated, within the full original image captured by the webcam.  Pan and tilt are possible only to the extent that zoom has provided extra image space (pixels) in that direction.
+The FTC SDK provides methods for virtual pan (horizontal motion), tilt (vertical motion), and  zoom (enlargement and reduction of image size).  This is **virtual** PTZ since the actions are digitally simulated, within the full original image captured by the webcam.  Pan and tilt are possible only to the extent that zoom has provided extra image space to move in that direction.
 
 ### Pan and Tilt
 
-These values are expressed in pixels, the smallest unit of image capture by the webcam sensor.
+A webcam may or may not express pan and tilt values in _pixels_, the smallest unit of image capture by the webcam sensor.  For example the Microsoft LifeCam VX-5000 has a range of +/-36,000 units, far greater than the pixel count in each axis.
 
 The webcam accepts pan and tilt as a pair of (x, y) values.  Thus the FTC SDK pan and tilt methods handle these values **only as a pair**, in a special class named PanTiltHolder.  This class has two fields, named pan and tilt, of type integer.
 
 Here's an example to illustrate using the basic methods:
 ```
-PtzControl.PanTiltHolder myHolder;             // declare input holder object
-myHolder = new PtzControl.PanTiltHolder();   	
+PtzControl.PanTiltHolder myHolder = new PtzControl.PanTiltHolder();   	// instantiate input holder object
 myHolder.pan = 5;			       // assign the pan field
 myHolder.tilt = 10;			       // assign the tilt field
 setPanTilt(myHolder);			       // command the webcam with (x, y) pair
@@ -367,7 +366,7 @@ The following sample OpModes are linked here for reference only.  These rudiment
 
 ## Summary
 
-Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.  Exposure and gain values could be pre-programmed in team autonomous OpModes.  It's also possible to manually enter such values before a match begins, based on anticipated lighting, starting position and other game-time factors.
+Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.  Exposure, gain and other values could be pre-programmed in team autonomous OpModes.  It's also possible to manually enter such values before a match begins, based on anticipated lighting, starting position and other game-time factors.
 
 You are encouraged to submit other webcam reports and examples that worked for you.
 
