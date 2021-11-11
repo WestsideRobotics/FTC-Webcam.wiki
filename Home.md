@@ -19,7 +19,7 @@ The FTC SDK contains a superinterface called CameraControl, which contains 4 int
 - FocusControl
 - PtzControl
 
-Similar to Java classes, Java interfaces provide methods and variables.  A webcam can be controlled using methods of these 4 interfaces.
+Similar to Java classes, Java interfaces provide methods.  A webcam can be controlled using methods of these 4 interfaces.
 
 PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  ExposureControl also contains a feature called auto-exposure priority, or AE Priority.  Together there are **7 webcam controls** discussed in this tutorial.
 
