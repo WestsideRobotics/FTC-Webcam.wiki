@@ -20,8 +20,8 @@ PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  Ex
 
 The official documentation is found in the [FTC Javadocs](https://javadoc.io/doc/org.firstinspires.ftc).  Click the link for **RobotCore**, then click the **CameraControl** link in the left column.
 
-image
-020-RobotCore.png
+<p align="center">[[/images/020-RobotCore.png|RobotCore]]
+<br><i><b>FTC RobotCore Javadoc API</b></i><p>
 
 That page provides links to the 4 interfaces listed above.
 
@@ -98,29 +98,43 @@ Here we will discuss only the Duck game element.  **Can the exposure and/or gain
 
 We first try exposure alone.  Setting gain to zero, we apply TFOD to webcam images at various exposure values.
 
-** image screenshots
+<p align="center">[[/images/200-Gain0Exp00-to-20.png|Gain 0 Exp 00 to 20]]
 
-Five fresh readings were taken at each exposure setting.  Namely the test OpMode was opened (INIT) each time for a new TFOD initialization and webcam image processing.  This chart shows TFOD confidence levels; 'instant' is defined here as recognition within 1 second.
+<p align="center">[[/images/210-Gain0Exp23-to-40.png|Gain 0 Exp 23 to 40]]
 
-*** image: chart-gain=0.png
+<p align="center">[[/images/220-Gain0Exp45-to-55.png|Gain 0 Exp 45 to 55]]
+<p>
+
+**Five fresh readings** were taken at each exposure setting.  Namely the test OpMode was opened (INIT) each time for a new TFOD initialization and webcam image processing.
+
+This chart shows TFOD confidence levels; 'instant' is defined here as recognition within 1 second.
+
+<p align="center">[[/images/250-chart-gain=0.png|Chart - Gain 0]]
+<br><i><b>Five readings at each exposure level</b></i><p>
 
 Higher exposure does improve recognition, then performance suddenly drops.  Then at higher levels, this TFOD model begins to "see" a Cube, not a Duck.  Not good!
 
-So, there does seem to be a range of exposure values that gives better results. Note the sharp drop-off at both ends of the range.  In engineering, a **robust** solution can withstand variation.  Using a value in the middle of the improved range, should reduce the effects of unforeseen variation during the FTC match.
+So, there does seem to be a range of exposure values that gives better results. Note the sharp drop-off at both ends of the range: below 25 and above 40.  In engineering, a **robust** solution can withstand variation.  Using a value in the middle of the improved range, should reduce the effects of unforeseen variation during the FTC match.
 
-This data is the result of a very particular combination of: webcam model (Logitech C270), distance (12 inches), lookdown angle (30 degrees), TFOD model (FTC SDK 7.0 default), ambient lighting, background, etc.  You results will vary, perhaps significantly.
+This data is the result of a very particular combination of: webcam model (Logitech C270), distance (12 inches), lookdown angle (30 degrees), TFOD model (FTC SDK 7.0 default), ambient lighting, background, etc.  **Your results will vary, perhaps significantly.**
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
 ## Example 2: Gain's effect on TFOD recognition
 
-Now we adjust only gain.  We set Exposure to a fixed value of 15, selected because it was a poor performer in Example 1.  Can gain help?
+Now we adjust only gain.  We set Exposure to a fixed value of 15, selected because it was a poor performer in Example 1.  **Can gain help?**
 
-** image screenshots
+<p align="center">[[/images/300-Exp15Gain000-to-035.png|Exp 15 Gain 000 to 035]]
+
+<p align="center">[[/images/310-Exp15Gain040-to-060.png|Exp 15 Gain 040 to 060]]
+
+<p align="center">[[/images/330-Exp15Gain070-to-100.png|Exp 15 Gain 070 to 100]]
+<p>
 
 Five fresh readings were taken at each gain setting.
 
-** image chart-exposure=15.png
+<p align="center">[[/images/350-chart-exposure=15.png|Chart - Exposure=15]]
+<br><i><b>Five readings at each gain level</b></i><p>
 
 Higher gain does improve recognition, then performance declines.  Then at higher levels, this TFOD model begins to "see" a Cube, not a Duck.  The gain effect was similar to the exposure effect.
 
@@ -130,9 +144,10 @@ These two charts suggest that TFOD results are affected by, and can perhaps be o
 
 ## Example 3: An odd preview
 
-**image of Duck in black preview
+<p align="center">[[/images/400-Duck-in-Dark.png|Duck in Dark]]
+<br><i><b>Did TFOD make this recognition?</b></i><p>
 
-How can this be?  This image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.  TensorFlow (and Vuforia) are very good at tracking a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
+How can this be?  Answer: this image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.  TensorFlow (and Vuforia) are very good at **tracking** a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
@@ -231,7 +246,8 @@ Its methods are:
  - setAePriority(boolean priority) 
 -  getAePriority() 
 
-***** image AE-Priority.png
+<p align="center">[[/images/500-AE-Priority.png|AE Priority]]
+<br><i><b>Two examples of AE Priority</b></i><p>
 
 Here are two pairs of previews, each with AE Priority off and on.  In both pairs, the ambient light level is very low.
 
@@ -241,7 +257,7 @@ Again, this effect is triggered only in very low lighting, not expected in FTC. 
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
-## Testing Your Webcam
+## Evaluating Your Webcam
 
 The firmware of a specific webcam may or may not support certain features described here.  The FTC SDK provides some methods to query the webcam and/or return values that indicate whether a valid response was available.
 
@@ -256,7 +272,7 @@ Here are two methods to query exposure and a specific exposure mode:
 	- for _mode_, enter the specific mode name you are testing
 
 For the following methods, a field called `unknownExposure` of type long is returned if exposure unavailable:
- - getExposure(TimeUnit.MILLISECONDS)
+- getExposure(TimeUnit.MILLISECONDS)
 - getMinExposure(TimeUnit.MILLISECONDS)
 - getMaxExposure(TimeUnit.MILLISECONDS)
 
@@ -306,18 +322,19 @@ For PTZ get() methods, some webcams simply **return zero** for unsupported value
 ## Some Caveats
 
 - the FTC SDK supports webcams conforming to the [UVC standard](https://en.wikipedia.org/wiki/USB_video_device_class)
-
-- many non-UVC webcams work well in FTC, despite lacking UVC certification
-- some non-UVC webcams can be listed in Configure Robot, but crash the RC app at runtime
-- webcams may retain an assigned Exposure Mode or Focus Mode, even if unplugged - always verify the current mode
-- an exposure value in one mode may appear quite different in another mode
+     - many non-UVC webcams work well in FTC, despite lacking UVC certification
+     - some non-UVC webcams can be listed in Configure Robot, but crash the RC app at runtime
+- webcams may retain an assigned Exposure Mode or Focus Mode, even if unplugged
+     - always verify the current mode
+- for a given exposure value, one mode's preview may look very different than another mode's preview
 - some webcams accept (`set()`) and confirm (`get()`) a non-supported mode
-- Logitech C270 preview becomes lighter up to exposure 655, then rolls over to dark at 656.  This webcam's Min is 0, Max is 1000.
-- Logitech V-UAX16 preview clear at exposure = 0, becomes darker up to 30-40
-- restarting RC app is sometimes needed after a webcam OpMode crashes
+- Logitech C270 preview becomes lighter up to exposure 655, then rolls over to dark at 656
+     - this webcam's Min is 0, Max is 1000.
+- Logitech V-UAX16 preview looks normal at exposure = 0, becomes **darker** up to 30-40
+- restarting the RC app is sometimes needed after a webcam OpMode crashes
 - firmware versions may vary among webcams of the same model number
 
-Lastly, some features here may be implemented or enhanced with the help of an external library such as [OpenCV](https://opencv.org/) or [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV).  That potential is not covered in this basic tutorial.
+Lastly, some features here may be implemented or enhanced with the help of an external library such as [OpenCV](https://opencv.org/) or [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV).  That potential is not covered in this basic tutorial.  A separate tutorial covers the general use of [External Libraries](https://github.com/WestsideRobotics/FTC-Libraries/wiki) in FTC Blocks and OnBot Java.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#webcam-controls-in-the-FTC-SDK]]</i><p>
 
@@ -337,7 +354,7 @@ Test OpMode for Examples 1, 2, 3:
 
 ## Summary
 
-Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.  Improved exposure and gain values, if any, could be pre-programmed in team autonomous OpModes.  It's also possible to manually enter such values before a match begins, based on anticipated lighting, starting position and other game-time factors.
+Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.  Exposure and gain values could be pre-programmed in team autonomous OpModes.  It's also possible to manually enter such values before a match begins, based on anticipated lighting, starting position and other game-time factors.
 
 You are encouraged to submit other webcam reports and examples that worked for you.
 
