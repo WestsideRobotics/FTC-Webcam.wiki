@@ -1,8 +1,4 @@
-# FTC Webcam Controls
 
-## Introduction 
-
-This basic tutorial describes 7 webcam controls available in the FTC SDK.  It includes an example, using 2 of these controls to potentially improve TensorFlow recognition in Freight Frenzy.
 # FTC Webcam Controls
 
 ## Introduction 
