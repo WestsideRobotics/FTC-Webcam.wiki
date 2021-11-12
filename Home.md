@@ -283,7 +283,7 @@ The firmware of a specific webcam may or may not support certain features descri
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-### Exposure
+### Exposure Support
 
 Here are two methods to query exposure and a specific exposure mode:
 
@@ -305,14 +305,14 @@ Likewise the AE Priority feature can return a Boolean.  For example:
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-### Gain
+### Gain Support
 
 The method that sets the gain can also return a Boolean indicating whether the operation was successful or not.  As an optional example: 
 - `wasGainSet =  setGain(25);`
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-### Focus
+### Focus Support
 
 Here are two methods to query focus and and a specific focus mode:
 - isFocusLengthSupported() 
@@ -329,7 +329,7 @@ The methods that set the focus length and mode can also return a Boolean, presum
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-### Virtual Pan, Tilt, Zoom (PTZ)
+### PTZ Support
 
 The methods that set the pan/tilt pair and zoom value can also return a Boolean, presumably indicating whether the operation was successful or not.  As optional examples: 
 - `wasPanTiltSet =  setPanTilt(myHolder);`
