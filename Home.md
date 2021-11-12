@@ -199,13 +199,13 @@ Full details are described in the [FocusControl Javadoc](https://javadoc.io/stat
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-## PtzControl (Virtual Pan, Tilt, Zoom)
+## Pan-Tilt-Zoom Control
 
 The FTC SDK provides methods for virtual pan (horizontal motion), tilt (vertical motion), and  zoom (enlargement and reduction of image size).  This is **virtual** PTZ since the actions are digitally simulated, within the full original image captured by the webcam.  Pan and tilt are possible only to the extent that zoom has provided extra image space to move in that direction.
 
 ### Pan and Tilt
 
-A webcam may or may not express pan and tilt values in _pixels_, the smallest unit of image capture by the webcam sensor.  For example the Logitech C920 and the Microsoft LifeCam VX-5000 have a range of +/-36,000 units, far greater than the pixel count in each axis.
+A webcam does not typically express pan and tilt values in _pixels_, the smallest unit of image capture by the webcam sensor.  For example, the Logitech C920 and the Microsoft LifeCam VX-5000 have a range of +/-36,000 units, far greater than the pixel count in each axis.
 
 The webcam accepts pan and tilt as a pair of (x, y) values.  Thus the FTC SDK pan and tilt methods handle these values **only as a pair**, in a special class named PanTiltHolder.  This class has two fields, named pan and tilt, of type integer.
 
