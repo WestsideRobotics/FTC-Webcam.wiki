@@ -309,7 +309,7 @@ Here are two methods to query focus and and a specific focus mode:
 - isFocusLengthSupported() 
 - isModeSupported(FocusControl.Mode._mode_) 
 
-The following methods return a **negative value** if the requested focus value is unavailable.  For example, the Logitech C270 returns -1.  The Javadoc also mentions a field `unknownFocusLength` of type double.
+The following methods return a **negative value** if the requested focus value is unavailable.  For example, -1 is returned by the Logitech C270 and the Microsoft LifeCam VX-5000.  The Javadoc also mentions a field `unknownFocusLength` of type double.
 - getFocusLength()
 - getMinFocusLength()
 - getMaxFocusLength()
