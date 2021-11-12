@@ -68,6 +68,8 @@ Mode is managed with these ExposureControl methods:
 - setMode(ExposureControl.Mode._mode_)
 - getMode()
 
+The Logitech C920 and C270 models offer two exposure modes: AperturePriority and Manual.
+
 Full details, and a few other methods, are described in the [ExposureControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/ExposureControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
@@ -160,10 +162,13 @@ TensorFlow (and Vuforia) are very good at **tracking** a currently-identified ob
 ## Focus Control
 
 Continuing with other interfaces, the FTC SDK provides methods for webcam focus control.  At a distance called "focus length", a subject's image (light rays) converge from the lens to form a clear image on the webcam sensor.
-- setFocusLength(double focusLength) 
--  getFocusLength()
 
-Distance units are not specified here.  They may be millimeters, or they may be undimensioned values within an allowed range.
+If supported by the webcam, focus can be managed with these FocusControl methods:
+- setFocusLength(double focusLength) 
+- getFocusLength()
+
+Distance units are not specified here; they may be undimensioned values within an allowed range.  For example, the Logitech C920 allows values from 0 to 250, with **higher** values focusing on **closer** objects.
+
 The webcam may support minimum and maximum allowed values of focus length.  These can be retrieved with:
 - getMinFocusLength()
 - getMaxFocusLength()
@@ -188,6 +193,8 @@ Mode is managed with these FocusControl methods:
 - setMode(ExposureControl.Mode._mode_)
 - getMode()
 
+The Logitech C920 webcam offers two modes: ContinuousAuto and Fixed, which does respond to FTC FocusControl methods.  The Logitech C270 (older model) offers only Fixed mode, but does not allow programmed control.
+
 Full details are described in the [FocusControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/FocusControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
@@ -198,7 +205,7 @@ The FTC SDK provides methods for virtual pan (horizontal motion), tilt (vertical
 
 ### Pan and Tilt
 
-A webcam may or may not express pan and tilt values in _pixels_, the smallest unit of image capture by the webcam sensor.  For example the Microsoft LifeCam VX-5000 has a range of +/-36,000 units, far greater than the pixel count in each axis.
+A webcam may or may not express pan and tilt values in _pixels_, the smallest unit of image capture by the webcam sensor.  For example the Logitech C920 and the Microsoft LifeCam VX-5000 have a range of +/-36,000 units, far greater than the pixel count in each axis.
 
 The webcam accepts pan and tilt as a pair of (x, y) values.  Thus the FTC SDK pan and tilt methods handle these values **only as a pair**, in a special class named PanTiltHolder.  This class has two fields, named pan and tilt, of type integer.
 
@@ -241,6 +248,8 @@ Virtual zoom is described with a single dimensionless value of type integer.  Si
 - getMinZoom()
 - getMaxZoom()
 
+The Logitech C920 allows zoom values ranging from 100 to 500, although values higher than 250-280 have no further effect on the preview image (influenced by Vuforia).
+
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
@@ -260,7 +269,7 @@ Its methods are:
 <p align="center">[[/images/500-AE-Priority.png|AE Priority]]
 <br><i><b>Two examples of AE Priority</b></i><p>
 
-Here are two pairs of previews, each with AE Priority off and on.  In both pairs, the ambient light level is very low.
+Here are two pairs of previews, each with AE Priority off and on.  In both pairs, the ambient light level is very low.  These results are from a Logitech C270 webcam.
 
 The Exposure=0 recognition here was made before reducing exposure and gain.  When testing 'instant' results, AE Priority could improve the chance of recognition.
 
@@ -342,6 +351,7 @@ For PTZ get() methods, some webcams simply **return zero** for unsupported value
 - Logitech C270 preview becomes lighter up to exposure 655, then rolls over to dark at 656
      - this webcam's Min is 0, Max is 1000.
 - Logitech V-UAX16 preview looks normal at exposure = 0, becomes **darker** up to 30-40
+- Logitech C920 gain value (0-255) greatly influences preview quality, comparable to exposure (0-204)
 - restarting the RC app is sometimes needed after a webcam OpMode crashes
 - firmware versions may vary among webcams of the same model number
 
