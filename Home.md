@@ -94,7 +94,7 @@ Full details are described in the [GainControl Javadoc](https://javadoc.io/stati
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-## Example 1: Exposure's effect on TFOD recognition
+## Example 1: Exposure's effect on TFOD
 
 We interrupt this tutorial to demonstrate the two webcam interfaces described so far: ExposureControl and GainControl.
 
@@ -126,7 +126,7 @@ This data is the result of a very particular combination of: webcam model (Logit
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
-## Example 2: Gain's effect on TFOD recognition
+## Example 2: Gain's effect on TFOD
 
 Now we adjust only gain.  We set Exposure to a fixed value of 15, selected because it was a poor performer in Example 1.  **Can gain help?**
 
