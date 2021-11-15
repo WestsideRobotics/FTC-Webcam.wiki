@@ -28,7 +28,7 @@ That page provides links to the 4 interfaces listed above.
 
 The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
-You will see Vuforia mentioned here, and in the [sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#sample-opmodes) below.  **Why Vuforia?**  The FTC implementation of Google's TensorFlow Lite receives camera images from a Vuforia video stream.  The FTC SDK already includes and uses Vuforia for navigation, so it's a convenient tool for passing camera streams to TFOD.
+You will see Vuforia mentioned here, and in the [sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki#sample-opmodes) below.  **Why Vuforia?**  The FTC implementation of Google's TensorFlow Lite receives camera images from a Vuforia video stream.  The FTC SDK already includes and uses Vuforia for navigation, so it's a convenient tool for passing camera streams to TFOD.
 
 These CameraControl interfaces allow some control of the webcam, within requirements or settings of Vuforia for its own performance.  Such settings include resolution and frame rate, not covered here.
 
@@ -52,7 +52,7 @@ The webcam may support minimum and maximum allowed values of exposure.  These ca
 
 There are no `set()` methods for min and max exposure; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-These and other exposure methods are called on an ExposureControl object; see [example below](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#exposure-control-example).
+These and other exposure methods are called on an ExposureControl object; see [example below](https://github.com/WestsideRobotics/FTC-Webcam/wiki#exposure-control-example).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
@@ -97,7 +97,7 @@ Full details, and a few other methods, are described in the [ExposureControl Jav
 5. Set the exposure duration, in this case to 30 milliseconds.
 - `myExposureControl.setExposure(30, TimeUnit.MILLISECONDS);`
 
-See far below for these and other exposure controls illustrated in [Sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#sample-opmodes).
+See far below for these and other exposure controls illustrated in [Sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki#sample-opmodes).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
