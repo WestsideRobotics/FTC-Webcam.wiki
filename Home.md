@@ -117,7 +117,7 @@ As with exposure, the webcam may support minimum and maximum allowed values of g
 
 There are no `set()` methods for min and max gain; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-These and other gain methods are called on an GainControl object, as described above for exposure.
+These and other gain methods are called on a GainControl object, as described above for exposure.
 
 Full details are described in the [GainControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/GainControl.html).
 
@@ -206,7 +206,7 @@ The webcam may support minimum and maximum allowed values of focus length.  Thes
 
 There are no `set()` methods for min and max focus length; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-These and other focus methods are called on an FocusControl object, as described above for exposure.
+These and other focus methods are called on a FocusControl object, as described above for exposure.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
