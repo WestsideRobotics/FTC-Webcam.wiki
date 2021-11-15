@@ -52,7 +52,7 @@ The webcam may support minimum and maximum allowed values of exposure.  These ca
 
 There are no `set()` methods for min and max exposure; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-These and other exposure methods are called on an ExposureControl object; see [example below](https://github.com/WestsideRobotics/FTC-Webcam/wiki#exposure-control-example).
+These and other exposure methods are called on an ExposureControl object; an example follows after Exposure Control Mode.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
