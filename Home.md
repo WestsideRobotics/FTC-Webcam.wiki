@@ -28,13 +28,17 @@ That page provides links to the 4 interfaces listed above.
 
 The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
 
+You will see Vuforia mentioned here, and in the [sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#sample-opmodes) below.  **Why Vuforia?**  The FTC implementation of Google's TensorFlow Lite receives camera images from a Vuforia video stream.  The FTC SDK already includes and uses Vuforia for navigation, so it's a convenient tool for passing camera streams to TFOD.
+
+These CameraControl interfaces allow some control of the webcam, within requirements or settings of Vuforia for its own performance.  Such settings include resolution and frame rate, not covered here.
+
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
 ## Exposure Control
 
 Exposure is the amount of light that reaches the webcam sensor.  It is an important part of how bright or dark your image appears.
 
-The FTC interface ExposureControl uses a single value to control exposure.  It's called duration, in units of time that you specify, typically `TimeUnit.MILLISECONDS`.
+Exposure varies directly with the amount of time that the shutter is open, allowing light to enter and reach the sensor.  So, the FTC interface ExposureControl uses a single value of **duration**, in units of time that you specify, typically `TimeUnit.MILLISECONDS`.
 
 For example, at a frame rate of 60 frames per second (fps), exposure duration is 1/60 of a second, or 1/60 x 1000 = 16 milliseconds.  This basic tutorial does not address frame rate.
 
@@ -47,6 +51,8 @@ The webcam may support minimum and maximum allowed values of exposure.  These ca
 - getMaxExposure(TimeUnit.MILLISECONDS)
 
 There are no `set()` methods for min and max exposure; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
+
+These and other exposure methods are called on an ExposureControl object; see [example below](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#exposure-control-example).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
@@ -74,6 +80,27 @@ Full details, and a few other methods, are described in the [ExposureControl Jav
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
+## Exposure Control Example
+
+1. Import the interface.  This line is automatically added by OnBot Java if needed.
+- `import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.ExposureControl;`
+
+2. Declare the ExposureControl object, before `runOpMode()`.
+- `ExposureControl myExposureControl;`
+
+3. Assign the Vuforia/TFOD video stream control to your control object, in `runOpMode()`.
+- `myExposureControl = vuforia.getCamera().getControl(ExposureControl.class);`
+
+4. Set the mode to Manual, for direct control.
+- `myExposureControl.setMode(ExposureControl.Mode.Manual);`
+
+5. Set the exposure duration, in this case to 30 milliseconds.
+- `myExposureControl.setExposure(30, TimeUnit.MILLISECONDS);`
+
+See far below for these and other exposure controls illustrated in [Sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki/Home/_edit#sample-opmodes).
+
+<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+
 ## Gain Control
 
 Gain is a digital camera setting that controls the amplification of the signal from the webcam sensor.  This amplifies the whole signal, including any associated background noise.
@@ -90,6 +117,8 @@ As with exposure, the webcam may support minimum and maximum allowed values of g
 
 There are no `set()` methods for min and max gain; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
+These and other gain methods are called on an GainControl object, as described above for exposure.
+
 Full details are described in the [GainControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/GainControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
@@ -101,6 +130,8 @@ We interrupt this tutorial to demonstrate the two webcam interfaces described so
 These 2 examples assume you are already using TensorFlow Object Detection (TFOD) in the Freight Frenzy game.  Namely you have a TFOD model and OpMode that are working reasonably well.  The model may have been supplied with the FTC SDK, or created with the [FTC Machine Learning toolchain](https://ftc-ml.firstinspires.org/).
 
 Here we will discuss only the Duck game element.  **Can the exposure and/or gain controls improve the chance of a fast, accurate TFOD detection?**
+
+Another way to frame this effort is: can these controls simulate the lighting conditions used for TFOD model training?   Namely, if the competition field has different lighting that affects recognition, can you achieve close to **your original (trained) TFOD performance**?
 
 We first try exposure alone.  Setting gain to zero, we apply TFOD to webcam images at various exposure values.
 
@@ -155,7 +186,7 @@ These two charts suggest that TFOD results are affected by, and can perhaps be o
 
 How can this be?  Answer: this image was not an 'instant' result.  Exposure was reduced very low, **after** TFOD had recognized the Duck.
 
-TensorFlow (and Vuforia) are very good at **tracking** a currently-identified object (or image) through motion, rotation, partial blockage, and even extreme changes in exposure.
+The FTC use of TensorFlow Lite (and Vuforia) are good at **tracking** a currently-identified object (or image) through translation, rotation, partial blockage, and even extreme changes in exposure.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
@@ -174,6 +205,8 @@ The webcam may support minimum and maximum allowed values of focus length.  Thes
 - getMaxFocusLength()
 
 There are no `set()` methods for min and max focus length; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
+
+These and other focus methods are called on an FocusControl object, as described above for exposure.
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
 
@@ -236,6 +269,8 @@ The webcam may support minimum and maximum allowed pan/tilt paired values.  Subj
 
 There are no `set()` methods for min and max pan/tilt values; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
+These pan and tilt methods are called on a PtzControl object, as described above for exposure.
+
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
 <p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
@@ -249,6 +284,8 @@ Virtual zoom is described with a single dimensionless value of type integer.  Si
 - getMaxZoom()
 
 The Logitech C920 allows zoom values ranging from 100 to 500, although values higher than 250-280 have no further effect on the preview image (influenced by Vuforia).
+
+These zoom methods are called on a PtzControl object, as described above for exposure.
 
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
@@ -265,6 +302,10 @@ If the webcam's built-in auto-exposure detects that the image is very dark, AE P
 Its methods are:
  - setAePriority(boolean priority) 
 -  getAePriority() 
+
+These AE Priority methods are called on an ExposureControl object, as described above.
+
+<br>
 
 <p align="center">[[/images/500-AE-Priority.png|AE Priority]]
 <br><i><b>Two examples of AE Priority</b></i><p>
