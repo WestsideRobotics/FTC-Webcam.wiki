@@ -1,38 +1,38 @@
-
 # FTC Webcam Controls
 
 ## Introduction 
 
-This basic tutorial describes 7 webcam controls available in the FTC SDK.  It includes an example, using 2 of these controls to potentially improve TensorFlow recognition in Freight Frenzy.
+This basic tutorial describes 8 webcam controls available in the FTC SDK.  It includes an example, using 2 of these controls to potentially improve TensorFlow recognition in Freight Frenzy.
 
-Hats off to [rgatkinson](https://github.com/rgatkinson) and [Windwoes](https://github.com/Windwoes) who developed these FTC webcam controls.
+Hats off to [**rgatkinson**](https://github.com/rgatkinson) and [**Windwoes**](https://github.com/Windwoes) who developed these FTC webcam controls.
 
 ## Software Overview
 
-The FTC SDK contains a superinterface called CameraControl, which contains 4 interfaces:
+The FTC SDK contains a superinterface called CameraControl, which contains 5 interfaces:
 - ExposureControl
 - GainControl
+- WhiteBalanceControl <i>(new for SDK 7.1)</i>
 - FocusControl
 - PtzControl
 
-Similar to Java classes, Java interfaces provide methods.  A webcam can be controlled using methods of these 4 interfaces.
+Similar to Java classes, Java interfaces provide methods.  A webcam can be controlled using methods of these 5 interfaces.
 
-PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  ExposureControl also contains a feature called auto-exposure priority, or AE Priority.  Together there are **7 webcam controls** discussed in this tutorial.
+PtzControl allows control of 3 related features: virtual pan, tilt and zoom.  ExposureControl also contains a feature called auto-exposure priority, or AE Priority.  Together there are **8 webcam controls** discussed in this tutorial.
 
 The official documentation is found in the [FTC Javadocs](https://javadoc.io/doc/org.firstinspires.ftc).  Click the link for **RobotCore**, then click the **CameraControl** link in the left column.
 
 <p align="center">[[/images/020-RobotCore.png|RobotCore]]
 <br><i><b>FTC RobotCore Javadoc API</b></i><p>
 
-That page provides links to the 4 interfaces listed above.
+That page provides links to the 5 interfaces listed above.
 
-The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](https://github.com/WestsideRobotics/FTCmyBlocks/wiki).
+The methods described here can be used in Android Studio or OnBot Java.  They can also be provided to FTC Blocks programmers by creating myBlocks, covered in a separate [myBlocks tutorial](Custom-FTC-Blocks-(myBlocks)).
 
-You will see Vuforia mentioned here, and in the [sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki#sample-opmodes) below.  **Why Vuforia?**  The FTC implementation of Google's TensorFlow Lite receives camera images from a Vuforia video stream.  The FTC SDK already includes and uses Vuforia for navigation, so it's a convenient tool for passing camera streams to TFOD.
+You will see Vuforia mentioned here, and in the [sample OpModes](#sample-opmodes) below.  **Why Vuforia?**  The FTC implementation of Google's TensorFlow Lite receives camera images from a Vuforia video stream.  The FTC SDK already includes and uses Vuforia for navigation, so it's a convenient tool for passing camera streams to TFOD.
 
 These CameraControl interfaces allow some control of the webcam, within requirements or settings of Vuforia for its own performance.  Such settings include resolution and frame rate, not covered here.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Exposure Control
 
@@ -52,9 +52,9 @@ The webcam may support minimum and maximum allowed values of exposure.  These ca
 
 There are no `set()` methods for min and max exposure; these are hard-coded in the webcam's firmware.  Note that firmware settings may vary among different versions of the same webcam model.
 
-These and other exposure methods are called on an ExposureControl object; an example follows after Exposure Control Mode.
+These and other exposure methods are called on an ExposureControl object; sample code is shown below, after Exposure Control Mode.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Exposure Control Mode
 
@@ -78,11 +78,11 @@ The Logitech C920 and C270 models offer two exposure modes: AperturePriority and
 
 Full details, and a few other methods, are described in the [ExposureControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/ExposureControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
-## Exposure Control Example
+## Exposure Control code samples
 
-1. Import the interface.  This line is automatically added by OnBot Java if needed.
+1. Import the interface.  This line is automatically added by OnBot Java when the interface is used (coded).
 - `import org.firstinspires.ftc.robotcore.external.hardware.camera.controls.ExposureControl;`
 
 2. Declare the ExposureControl object, before `runOpMode()`.
@@ -97,9 +97,9 @@ Full details, and a few other methods, are described in the [ExposureControl Jav
 5. Set the exposure duration, in this case to 30 milliseconds.
 - `myExposureControl.setExposure(30, TimeUnit.MILLISECONDS);`
 
-See far below for these and other exposure controls illustrated in [Sample OpModes](https://github.com/WestsideRobotics/FTC-Webcam/wiki#sample-opmodes).
+See far below for these and other exposure controls illustrated in [Sample OpModes](#sample-opmodes).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Gain Control
 
@@ -121,13 +121,13 @@ These and other gain methods are called on a GainControl object, as described ab
 
 Full details are described in the [GainControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/GainControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Example 1: Exposure's effect on TFOD
 
 We interrupt this tutorial to demonstrate the two webcam interfaces described so far: ExposureControl and GainControl.
 
-These 2 examples assume you are already using TensorFlow Object Detection (TFOD) in the Freight Frenzy game.  Namely you have a TFOD model and OpMode that are working reasonably well.  The model may have been supplied with the FTC SDK, or created with the [FTC Machine Learning toolchain](https://ftc-ml.firstinspires.org/).
+These 2 examples assume you are already using TensorFlow Object Detection (TFOD) in the Freight Frenzy game.  Namely you have a TFOD model and OpMode that are working reasonably well.  The model may have been supplied with the FTC SDK, or created with the **FTC Machine Learning toolchain** [[forum]](https://community.ftclive.org/) [[manual]](https://storage.googleapis.com/ftc-ml-firstinspires-prod/docs/ftc-ml_manual_2021.pdf)  [[source]](https://github.com/FIRST-Tech-Challenge/fmltc) [[guide]](https://github.com/FIRST-Tech-Challenge/fmltc/blob/main/doc/usage.md).
 
 Here we will discuss only the Duck game element.  **Can the exposure and/or gain controls improve the chance of a fast, accurate TFOD detection?**
 
@@ -155,7 +155,7 @@ So, there does seem to be a range of exposure values that gives better results. 
 
 This data is the result of a very particular combination of: webcam model (Logitech C270), distance (12 inches), lookdown angle (30 degrees), TFOD model (FTC SDK 7.0 default), ambient lighting, background, etc.  **Your results will vary, perhaps significantly.**
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Example 2: Gain's effect on TFOD
 
@@ -177,7 +177,7 @@ Higher gain does improve recognition, then performance declines.  Then at higher
 
 These two charts suggest that TFOD results are affected by, and can perhaps be optimized by, setting specific values for exposure and gain.  A team should compare this with the default or automatic performance of their robot and webcam, in the full range of expected match conditions.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Example 3: An odd preview
 
@@ -188,11 +188,54 @@ How can this be?  Answer: this image was not an 'instant' result.  Exposure was 
 
 The FTC implementations of TensorFlow Lite (and Vuforia) are good at **tracking** a currently-identified object (or image) through translation, rotation, partial blockage, and even extreme changes in exposure.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
+
+## White Balance Control
+
+Continuing with other interfaces, the FTC SDK (new for version 7.1) provides methods for white balance control.
+
+White balance is a digital camera setting that balances the **color temperature** in the image. Color temperature is measured in units of degrees Kelvin (K) and is a physical property of light.
+
+For example, sunlight at noon measures between 5200-6000 K. An incandescent light bulb (warm/orange) has a color temperature of around 3000 K, while shade (cool/blue) measures around 8000 K.
+
+When performed automatically, white balance adds the opposite color to the image in an attempt to bring the color temperature back to neutral. This interface WhiteBalanceControl allows the color temperature to be directly programmed by an FTC user.
+
+A single value is used here to control white balance temperature, in units of degrees Kelvin, of Java type integer. Here are the methods:
+
+- setWhiteBalanceTemperature(int temperature)
+- getWhiteBalanceTemperature()
+
+As with exposure and gain, the webcam may support minimum and maximum allowed values of white balance temperature. These can be retrieved with:
+
+- getMinWhiteBalanceTemperature()
+- getMaxWhiteBalanceTemperature()
+
+There are no `set()` methods for min and max temperature values; these are hard-coded in the webcam's firmware. Note that firmware settings may vary among different versions of the same webcam model.
+
+The Logitech C920 webcam has a min value of 2000 and a max value of 6500.
+
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
+
+## White Balance Control Mode
+
+This interface supports 3 values of WhiteBalanceControl.Mode:
+
+- AUTO
+- MANUAL
+- UNKNOWN
+
+To directly control the color balance temperature, set the webcam to Manual mode. Mode is managed with these WhiteBalanceControl methods:
+
+- setMode(WhiteBalanceControl.Mode.MODE)
+- getMode()
+
+The Logitech C920 defaults to Auto mode for white balance control, and even reverts to Auto in a fresh session, after being set to Manual in a previous session. For other CameraControl settings, some webcams revert to a default value and some preserve their last commanded value.
+
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Focus Control
 
-Continuing with other interfaces, the FTC SDK provides methods for webcam focus control.  At a distance called "focus length", a subject's image (light rays) converge from the lens to form a clear image on the webcam sensor.
+At a distance called "focus length", a subject's image (light rays) converge from the lens to form a clear image on the webcam sensor.
 
 If supported by the webcam, focus can be managed with these FocusControl methods:
 - setFocusLength(double focusLength) 
@@ -208,7 +251,7 @@ There are no `set()` methods for min and max focus length; these are hard-coded 
 
 These and other focus methods are called on a FocusControl object, as described above for exposure.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Focus Control Mode
 
@@ -230,7 +273,7 @@ The Logitech C920 webcam offers two modes: ContinuousAuto and Fixed, which does 
 
 Full details are described in the [FocusControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/FocusControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Pan-Tilt-Zoom Control
 
@@ -273,7 +316,7 @@ These pan and tilt methods are called on a PtzControl object, as described above
 
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ### Zoom
 
@@ -289,7 +332,7 @@ These zoom methods are called on a PtzControl object, as described above for exp
 
 Full details are described in the [PtzControl Javadoc](https://javadoc.io/static/org.firstinspires.ftc/RobotCore/7.0.0/org/firstinspires/ftc/robotcore/external/hardware/camera/controls/PtzControl.html).
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## AE Priority
 
@@ -316,13 +359,13 @@ The Exposure=0 recognition here was made before reducing exposure and gain.  Whe
 
 Again, this effect is triggered only in very low lighting, not expected in FTC.  If the building loses all power, Duck recognition becomes... less essential.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Evaluating Your Webcam
 
 The firmware of a specific webcam may or may not support certain features described here.  The FTC SDK provides some methods to query the webcam and/or return values that indicate whether a valid response was available.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ### Exposure Support
 
@@ -344,14 +387,23 @@ The methods that set the exposure and mode can also return a Boolean, presumably
 Likewise the AE Priority feature can return a Boolean.  For example:
 - `wasAEPrioritySet =  setAePriority(true);`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ### Gain Support
 
 The method that sets the gain can also return a Boolean indicating whether the operation was successful or not.  As an optional example: 
 - `wasGainSet =  setGain(25);`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
+
+### White Balance Support
+
+The methods that set temperature and mode can also return a Boolean, indicating whether the operation was successful or not. As optional examples:
+
+- `wasTemperatureSet = setWhiteBalanceTemperature(3000);`
+- `wasWhiteBalanceModeSet = setMode(WhiteBalanceControl.Mode.MANUAL);`
+
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ### Focus Support
 
@@ -368,7 +420,7 @@ The methods that set the focus length and mode can also return a Boolean, presum
 - `wasFocusSet =  setFocusLength(25);`
 - `wasFocusModeSet = setMode(FocusControl.Mode.Fixed)`
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ### PTZ Support
 
@@ -378,7 +430,7 @@ The methods that set the pan/tilt pair and zoom value can also return a Boolean,
 
 For PTZ get() methods, some webcams simply **return zero** for unsupported values.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Some Caveats
 
@@ -388,17 +440,17 @@ For PTZ get() methods, some webcams simply **return zero** for unsupported value
 - webcams may retain an assigned Exposure Mode or Focus Mode, even if unplugged
      - always verify the current mode
 - for a given exposure value, one mode's preview may look very different than another mode's preview
-- some webcams accept (`set()`) and confirm (`get()`) a non-supported mode
-- Logitech C270 preview becomes lighter up to exposure 655, then rolls over to dark at 656
+- some webcams **accept** / `set()` and **confirm** / `get()` a **non-supported mode**
+- Logitech C270 preview becomes **lighter** up to exposure 655, then rolls over to **dark** at 656
      - this webcam's Min is 0, Max is 1000.
 - Logitech V-UAX16 preview looks normal at exposure = 0, becomes **darker** up to 30-40
-- Logitech C920 gain value (0-255) greatly influences preview quality, comparable to exposure (0-204)
+- Logitech C920 **gain** value (0-255) greatly influences preview quality, comparable to **exposure** (0-204)
 - restarting the RC app is sometimes needed after a webcam OpMode crashes
 - firmware versions may vary among webcams of the same model number
 
-Lastly, some features here may be implemented or enhanced with the help of an external library such as [OpenCV](https://opencv.org/) or [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV).  That potential is not covered in this basic tutorial.  A separate tutorial covers the general use of [External Libraries](https://github.com/WestsideRobotics/FTC-Libraries/wiki) in FTC Blocks and OnBot Java.
+Lastly, some features here may be implemented or enhanced with the help of an external library such as [OpenCV](https://opencv.org/) or [EasyOpenCV](https://github.com/OpenFTC/EasyOpenCV).  That potential is not covered in this basic tutorial.  A separate tutorial covers the general use of [External Libraries](https://github.com/FIRST-Tech-Challenge/FtcRobotController/wiki/External-Libraries-in-OnBot-Java-and-Blocks) in FTC Blocks and OnBot Java.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Sample OpModes
 
@@ -410,11 +462,13 @@ The following sample OpModes are linked here for reference only.  These rudiment
 
 - Adjust exposure and gain with TFOD (test OpMode for Examples 1, 2, 3): [W_TFOD_WebcamExpGain.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_TFOD_WebcamExpGain.java)
 
+- Adjust white balance temperature, if supported: [W_WebcamControls_WhiteBalance.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_WhiteBalance.java)
+
 - Adjust focus, if supported: [W_WebcamControls_Focus.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_Focus.java)
 
 - Adjust virtual pan, tilt and zoom, if supported: [W_WebcamControls_PTZ.java](https://github.com/WestsideRobotics/FTC-Webcam/blob/main/Examples/W_WebcamControls_PTZ.java)
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 ## Summary
 
@@ -422,7 +476,7 @@ Some webcam controls in the FTC SDK could potentially improve TFOD recognitions.
 
 You are encouraged to submit other webcam reports and examples that worked for you.
 
-<p align="right"><i>[[Return to Top|https://github.com/WestsideRobotics/FTC-Webcam/wiki#FTC-webcam-controls]]</i><p>
+[<p align="right"><i>Return to Top</i>](#introduction)<p>
 
 =============
 
